@@ -1,0 +1,20 @@
+[project]
+name = "rerandomizer"
+version = "0.1.0"
+description = "TUI that randomly toggles media playback between configurable min/max play and pause durations"
+readme = "README.md"
+authors = [
+    { name = "Andrew Godwin", email = "andrew@aeracode.org" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "httpx>=0.27",
+    "textual>=8.0",
+]
+
+[project.scripts]
+rerandomizer = "rerandomizer.app:main"
+
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13.0"]
+build-backend = "uv_build"
