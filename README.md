@@ -2,8 +2,9 @@
 
 A Textual TUI that randomly toggles media playback: play for a random
 duration, pause for a random duration, forever. Instead of predefined
-patterns, the play and pause durations are drawn uniformly from min/max
-ranges you can edit live in the UI while it runs.
+patterns, the play and pause durations — and the pulse frequency for each
+play phase — are drawn uniformly from min/max ranges you can edit live in
+the UI while it runs.
 
 Successor to the `randomizer.py` script in flipscripter.
 
@@ -29,9 +30,15 @@ uv run rerandomizer --foobar   # foobar2000 HTTP API
 
 ## Usage
 
-- Set the play and pause min/max ranges (seconds) in the sidebar.
+- Set the play and pause min/max ranges (seconds) in the sidebar, plus the
+  frequency min/max range (Hz, default 18–22). Frequency is sent to restim
+  as its P0 axis (e.g. `P00020` for 20Hz); other backends ignore it.
 - Press **Start** (or `Ctrl+S`) to begin; settings can be changed live.
-- The status bar shows a countdown; the log panel records every switch,
+- Valid settings are saved automatically to
+  `~/.config/rerandomizer/settings.json` (or `$XDG_CONFIG_HOME`) and
+  restored on the next launch.
+- The status bar shows a countdown (with the current frequency while
+  playing); the log panel records every switch,
   settings change, and backend error.
 - **Stop** (or quitting) resumes playback instead of leaving it paused.
 
